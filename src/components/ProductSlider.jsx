@@ -1,41 +1,41 @@
 import React, { useState, useEffect } from "react";
+import { motion } from "framer-motion";
 
 const products = [
   {
     id: 1,
-    name: "Organic Fertilizer",
-    image: "https://images.unsplash.com/photo-1589927986089-35812388d1f4",
+    name: "NPK",
+    image: "src/assets/productImage/Bags Mock up/IMG-20230711-WA0105 - Copy.jpg",
   },
   {
     id: 2,
-    name: "Bio Pesticide",
-    image: "https://images.unsplash.com/photo-1598514982846-5a6c2e7a1c9b",
+    name: "PROM",
+    image: "src/assets/productImage/Bags Mock up/Prom Front.jpg",
   },
   {
     id: 3,
-    name: "Growth Booster",
-    image: "https://images.unsplash.com/photo-1625246333195-78d9c38ad449",
+    name: "Sulphur",
+    image: "src/assets/productImage/Lucknow Factor Products/IMG-20230711-WA0058.jpg",
   },
   {
     id: 4,
-    name: "Soil Conditioner",
-    image: "https://images.unsplash.com/photo-1501004318641-b39e6451bec6",
+    name: "AN-84",
+    image: "src/assets/productImage/Lucknow Factor Products/IMG-20230711-WA0076.jpg",
   },
   {
     id: 5,
-    name: "Seed Treatment",
-    image: "https://images.unsplash.com/photo-1464226184884-fa280b87c399",
+    name: "Raizobiyam",
+    image: "src/assets/productImage/Lucknow Factor Products/WhatsApp Image 2024-03-17 at 21.21.04_94b12582.jpg",
   },
 ];
 
 const ProductSlider = () => {
   const [current, setCurrent] = useState(0);
 
-  // Auto slide
   useEffect(() => {
     const interval = setInterval(() => {
       nextSlide();
-    }, 3000);
+    }, 3500);
     return () => clearInterval(interval);
   }, [current]);
 
@@ -50,17 +50,23 @@ const ProductSlider = () => {
   };
 
   return (
-    <section className="bg-[#f9fafb] py-16">
-      <div className="max-w-6xl mx-auto text-center">
+    <section className="bg-[#272861] py-20 text-white overflow-hidden">
+      <div className="max-w-7xl mx-auto text-center px-6">
 
-        <h2 className="text-3xl font-bold text-[#2f2f5b] mb-10">
+        {/* Heading */}
+        <motion.h2
+          initial={{ opacity: 0, y: -50 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.6 }}
+          className="text-4xl font-bold mb-14"
+        >
           Our Products
-        </h2>
+        </motion.h2>
 
+        {/* Slider */}
         <div className="relative flex items-center justify-center">
 
-          {/* Slider */}
-          <div className="flex items-center justify-center gap-6">
+          <div className="flex items-center justify-center gap-8">
 
             {products.map((item, index) => {
               const isActive = index === current;
@@ -69,41 +75,56 @@ const ProductSlider = () => {
                 index === (current + 1) % products.length;
 
               return (
-                <div
+                <motion.div
                   key={item.id}
-                  className={`transition-all duration-500 rounded-xl overflow-hidden
-                    ${isActive ? "w-72 scale-110 z-10 shadow-xl" : ""}
-                    ${isSide ? "w-60 opacity-70 blur-[1px]" : ""}
-                    ${!isActive && !isSide ? "hidden md:block w-52 opacity-30" : ""}
+                  initial={{ opacity: 0, scale: 0.8 }}
+                  animate={{
+                    opacity: isActive ? 1 : isSide ? 0.7 : 0.3,
+                    scale: isActive ? 1.15 : isSide ? 0.95 : 0.8,
+                  }}
+                  transition={{ duration: 0.5 }}
+                  className={`rounded-2xl overflow-hidden backdrop-blur-md border
+                  ${isActive ? "z-10 border-green-500 shadow-[0_0_25px_#22c55e]" : "border-white/20"}
+                  ${!isActive && !isSide ? "hidden md:block" : ""}
                   `}
+                  style={{ width: isActive ? "300px" : isSide ? "240px" : "200px" }}
                 >
-                  <img
-                    src={item.image}
-                    alt={item.name}
-                    className="h-48 w-full object-cover"
-                  />
-                  <div className="bg-white py-3">
-                    <h3 className="text-lg font-semibold text-gray-800">
+                  {/* Image */}
+                  <div className="relative">
+                    <img
+                      src={item.image}
+                      alt={item.name}
+                      className="h-56 w-full object-cover"
+                    />
+
+                    {/* Overlay Glow */}
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent" />
+                  </div>
+
+                  {/* Content */}
+                  <div className="bg-white/10 py-4">
+                    <h3 className="text-lg font-semibold text-green-400">
                       {item.name}
                     </h3>
                   </div>
-                </div>
+                </motion.div>
               );
             })}
 
           </div>
 
-          {/* Buttons */}
+          {/* Left Button */}
           <button
             onClick={prevSlide}
-            className="absolute left-0 bg-white shadow px-3 py-2 rounded-full"
+            className="absolute left-2 md:left-0 bg-white/10 backdrop-blur-md border border-green-500 text-green-400 hover:bg-green-500 hover:text-white transition px-4 py-2 rounded-full shadow-lg"
           >
             ◀
           </button>
 
+          {/* Right Button */}
           <button
             onClick={nextSlide}
-            className="absolute right-0 bg-white shadow px-3 py-2 rounded-full"
+            className="absolute right-2 md:right-0 bg-white/10 backdrop-blur-md border border-green-500 text-green-400 hover:bg-green-500 hover:text-white transition px-4 py-2 rounded-full shadow-lg"
           >
             ▶
           </button>

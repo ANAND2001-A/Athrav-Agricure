@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from "react";
+import { motion } from "framer-motion";
 
 const teamData = [
   {
@@ -36,88 +37,102 @@ const teamData = [
 const TeamSlider = () => {
   const [current, setCurrent] = useState(0);
 
-  // Auto slide
+  // AUTO SLIDE
   useEffect(() => {
     const interval = setInterval(() => {
-      nextSlide();
+      setCurrent((prev) =>
+        prev < teamData.length - 1 ? prev + 1 : 0
+      );
     }, 3000);
     return () => clearInterval(interval);
-  }, [current]);
+  }, []);
 
   const nextSlide = () => {
-    if (current < teamData.length - 3) {
-      setCurrent(current + 1);
-    } else {
-      setCurrent(0);
-    }
+    setCurrent((prev) =>
+      prev < teamData.length - 1 ? prev + 1 : 0
+    );
   };
 
   const prevSlide = () => {
-    if (current > 0) {
-      setCurrent(current - 1);
-    } else {
-      setCurrent(teamData.length - 3);
-    }
+    setCurrent((prev) =>
+      prev > 0 ? prev - 1 : teamData.length - 1
+    );
   };
 
   return (
-    <section className="bg-white py-16">
-      <div className="max-w-6xl mx-auto px-6">
+    <section className="bg-[#272861] py-20 overflow-hidden text-white">
 
-        <h2 className="text-3xl md:text-4xl font-bold text-center text-[#2f2f5b] mb-10">
-          Our Team
+      <div className="max-w-7xl mx-auto px-6">
+
+        {/* Heading */}
+        <h2 className="text-3xl md:text-5xl font-extrabold text-center mb-16">
+          Our <span className="text-green-400">Team</span>
         </h2>
 
-        <div className="relative overflow-hidden">
+        {/* Slider */}
+        <div className="relative">
 
-          {/* Slider Track */}
-          <div
-            className="flex transition-transform duration-500"
-            style={{
-              transform: `translateX(-${current * (100 / 3)}%)`,
-            }}
-          >
-            {teamData.map((member) => (
-              <div
-                key={member.id}
-                className="w-1/3 flex-shrink-0 px-4"
-              >
-                <div className="bg-gray-100 p-6 rounded-xl text-center shadow hover:shadow-lg transition">
+          <div className="flex justify-center items-center gap-6">
 
+            {teamData.map((member, index) => {
+              const isActive = index === current;
+              const isSide =
+                index === current - 1 || index === current + 1;
+
+              return (
+                <motion.div
+                  key={member.id}
+                  animate={{
+                    scale: isActive ? 1.1 : 0.85,
+                    opacity: isActive ? 1 : 0.5,
+                    y: isActive ? -10 : 0,
+                  }}
+                  transition={{ duration: 0.5 }}
+                  className={`relative w-72 p-6 rounded-3xl backdrop-blur-lg 
+                    bg-white/10 border border-white/10 shadow-lg text-center`}
+                >
+                  {/* Glow */}
+                  {isActive && (
+                    <div className="absolute inset-0 bg-green-500/20 blur-xl rounded-3xl"></div>
+                  )}
+
+                  {/* Image */}
                   <img
                     src={member.image}
                     alt={member.name}
-                    className="w-28 h-28 mx-auto rounded-full object-cover"
+                    className="w-28 h-28 mx-auto rounded-full object-cover border-4 border-green-400"
                   />
 
-                  <h3 className="mt-4 text-lg font-semibold">
+                  {/* Name */}
+                  <h3 className="mt-4 text-xl font-semibold">
                     {member.name}
                   </h3>
 
-                  <p className="text-gray-500">{member.role}</p>
-
-                </div>
-              </div>
-            ))}
+                  {/* Role */}
+                  <p className="text-green-300 text-sm">
+                    {member.role}
+                  </p>
+                </motion.div>
+              );
+            })}
           </div>
 
           {/* Buttons */}
           <button
             onClick={prevSlide}
-            className="absolute left-0 top-1/2 -translate-y-1/2 bg-gray-200 px-3 py-2 rounded-full"
+            className="absolute left-0 top-1/2 -translate-y-1/2 bg-white/10 hover:bg-green-500 transition p-3 rounded-full"
           >
             ◀
           </button>
 
           <button
             onClick={nextSlide}
-            className="absolute right-0 top-1/2 -translate-y-1/2 bg-gray-200 px-3 py-2 rounded-full"
+            className="absolute right-0 top-1/2 -translate-y-1/2 bg-white/10 hover:bg-green-500 transition p-3 rounded-full"
           >
             ▶
           </button>
 
         </div>
-
       </div>
     </section>
   );

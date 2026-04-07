@@ -68,7 +68,7 @@ const Contact = () => {
           </div>
         </section>
 
-        <section className="bg-slate-50 py-16 md:py-24">
+        <section className="bg-bg-[#272861] py-16 md:py-24">
           <div className="mx-auto max-w-6xl px-4">
             <InquiryForm />
           </div>

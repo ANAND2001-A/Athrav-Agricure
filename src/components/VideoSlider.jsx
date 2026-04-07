@@ -73,7 +73,7 @@ const VideoSlider = () => {
 
               {/* Title */}
               <div className="p-3 md:p-4 bg-white text-center">
-                <h3 className="text-sm md:text-lg font-semibold">
+                <h3 className="text-sm md:text-lg font-semibold text-black">
                   {item.title}
                 </h3>
               </div>

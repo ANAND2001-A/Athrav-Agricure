@@ -8,8 +8,8 @@ import {
 } from "react-icons/fa";
 
 const Footer = () => {
-  const phone = "+91 6392006343";
-  const whatsapp = "916392006343";
+  const phone = "+91 8948077154";
+  const whatsapp = "918948077154";
 
   return (
     <footer className="bg-[#1f1f3a] text-white py-8">
@@ -42,7 +42,7 @@ const Footer = () => {
           <div className="flex gap-4 mt-2">
 
             <a
-              href="#"
+              href="https://www.facebook.com/atharvagricure"
               className="p-2 rounded-full bg-white/10 hover:bg-blue-600 transition"
             >
               <FaFacebookF size={16} />
@@ -63,7 +63,7 @@ const Footer = () => {
             </a>
 
             <a
-              href="#"
+              href="https://www.youtube.com/@athravagricurepvtltd730"
               className="p-2 rounded-full bg-white/10 hover:bg-red-500 transition"
             >
               <FaYoutube size={16} />

@@ -4,7 +4,7 @@ import { MessageCircle, X } from "lucide-react";
 const WhatsappToggle = () => {
   const [open, setOpen] = useState(false);
 
-  const phoneNumber = "916392006343"; // apna number
+  const phoneNumber = "918948077154"; // apna number
   const message = "Hello, I want to know more about your services";
 
   const whatsappLink = `https://wa.me/${phoneNumber}?text=${encodeURIComponent(message)}`;
